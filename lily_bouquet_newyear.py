@@ -856,7 +856,7 @@ class NewYearPainter:
         line = round(font.get_linesize() * 1.22)
         state = "paused" if paused else f"{fps:4.1f} fps"
         lines = (
-            ("shantidope", lb.HUD_COLOR),
+            ("yrachie", lb.HUD_COLOR),
             (f"rotation {yaw_deg % 360:06.2f}°   bloom {bloom:4.0%}", lb.HUD_DIM),
             (f"letters {letters:,}   {state}", lb.HUD_DIM),
         )
