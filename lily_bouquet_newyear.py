@@ -13,14 +13,14 @@ import lily_bouquet_live as live
 
 TARGET_FPS = 30
 SPIN_SPEED = 14.0
-YEAR_TEXT = "Happy New Year 2027!"
+YEAR_TEXT = "Happy New Year Muy Dearest Dhaine"
 SUB_TEXT = "Wishing you joy, peace & new blooms."
 MUSIC_FILE = "envelope_music.mp3"
 MUSIC_TITLE = "The 1975 - fallingforyou"
 MUSIC_VOLUME = 0.78
 
 # Edit your personal note inside the envelope right here:
-LETTER_TO = "Happy New Year, Mi Amour!"
+LETTER_TO = "Happy New Year, Muy Dearest Dhaine!"
 LETTER_PARAGRAPHS = (
     "I know this year hasn't been kind to you. Ang daming nangyari, ang daming struggles, "
     "and I know there were silent battles behind that smile and jolly energy of yours. "
@@ -857,6 +857,7 @@ class NewYearPainter:
         state = "paused" if paused else f"{fps:4.1f} fps"
         lines = (
             ("yrachie", lb.HUD_COLOR),
+            ("Happy New Year Muy Dearest Dhaine", lb.HUD_DIM),
             (f"rotation {yaw_deg % 360:06.2f}°   bloom {bloom:4.0%}", lb.HUD_DIM),
             (f"letters {letters:,}   {state}", lb.HUD_DIM),
         )
@@ -958,7 +959,7 @@ def main() -> None:
         painter = NewYearPainter(width, height)
         base_bloom = painter.scene.base_bloom
 
-        pygame.display.set_caption("Happy New Year 2027 — E: letter & music · M: mute · T: theme · Esc: quit")
+        pygame.display.set_caption("Happy New Year Muy Dearest Dhaine — E: letter & music · M: mute · T: theme · Esc: quit")
         window = pygame.display.set_mode((width, height))
         clock = pygame.time.Clock()
 
