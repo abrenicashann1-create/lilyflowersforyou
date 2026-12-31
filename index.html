@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="A digital lily bouquet, rendered with Python, NumPy, and Pygame.">
+  <title>Lily Bouquet</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", sans-serif;
+      background: #101522;
+      color: #f5f2f6;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background:
+        radial-gradient(ellipse at 68% 42%, #253048 0, transparent 48%),
+        #101522;
+    }
+
+    main {
+      width: min(100%, 1100px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+      align-items: center;
+      gap: clamp(2rem, 7vw, 6rem);
+    }
+
+    .artwork {
+      display: block;
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      filter: drop-shadow(0 1.5rem 3rem #0008);
+    }
+
+    .copy {
+      max-width: 32rem;
+    }
+
+    .eyebrow {
+      color: #e7a9c5;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0.65rem 0 1rem;
+      font-family: Georgia, serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    p {
+      color: #c4c6d0;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 0.8rem 1rem;
+      border: 1px solid #e7a9c5;
+      border-radius: 999px;
+      color: #f8d9e8;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      background: #e7a9c5;
+      color: #101522;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 1.5rem;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .artwork {
+        max-height: 52vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="artwork" src="lily_bouquet.png" alt="A colorful digital bouquet of lilies and roses">
+    <section class="copy" aria-labelledby="page-title">
+      <span class="eyebrow">A little garden in code</span>
+      <h1 id="page-title">Lily Bouquet</h1>
+      <p>A digital bouquet brought to life with Python, NumPy, and Pygame. Explore the source or browse the project files.</p>
+      <nav aria-label="Project links">
+        <a href="https://github.com/abrenicashann1-create/lilyflowersforyou">View the project</a>
+        <a href="https://github.com/abrenicashann1-create/lilyflowersforyou/blob/main/lily_bouquet.py">Browse the source</a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
