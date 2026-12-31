@@ -27,24 +27,152 @@
       place-items: center;
       padding: 2rem;
       background:
-        radial-gradient(ellipse at 68% 42%, #253048 0, transparent 48%),
+        radial-gradient(ellipse at 30% 45%, #253048 0, transparent 48%),
         #101522;
     }
 
     main {
       width: min(100%, 1100px);
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
       align-items: center;
       gap: clamp(2rem, 7vw, 6rem);
+    }
+
+    .stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: min(76vh, 850px);
+      overflow: hidden;
+      isolation: isolate;
+      border: 1px solid #ffffff12;
+      border-radius: 1.5rem;
+      background: #020307;
+      box-shadow: 0 2rem 5rem #0008;
     }
 
     .artwork {
       display: block;
       width: 100%;
-      max-height: 78vh;
+      max-height: min(76vh, 850px);
       object-fit: contain;
-      filter: drop-shadow(0 1.5rem 3rem #0008);
+      animation: bouquet-breathe 7s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .butterfly {
+      position: absolute;
+      z-index: 1;
+      top: 31%;
+      left: 66%;
+      width: 2.8rem;
+      height: 2rem;
+      animation: butterfly-flight 8s ease-in-out infinite;
+      filter: drop-shadow(0 0 0.75rem #51b8ff99);
+      pointer-events: none;
+    }
+
+    .wing {
+      position: absolute;
+      top: 0.1rem;
+      width: 1.1rem;
+      height: 1.6rem;
+      border: 1px solid #b9edff;
+      background: linear-gradient(145deg, #d7f8ff, #268de8 62%, #112d75);
+      transform-origin: 100% 80%;
+      animation: wingbeat 0.42s ease-in-out infinite alternate;
+    }
+
+    .wing:first-child {
+      left: 0.15rem;
+      border-radius: 90% 15% 75% 20%;
+    }
+
+    .wing:nth-child(2) {
+      right: 0.15rem;
+      border-radius: 15% 90% 20% 75%;
+      transform-origin: 0 80%;
+      animation-direction: alternate-reverse;
+    }
+
+    .butterfly-body {
+      position: absolute;
+      top: 0.7rem;
+      left: 1.3rem;
+      width: 0.18rem;
+      height: 0.85rem;
+      border-radius: 50%;
+      background: #f0fbff;
+      box-shadow: 0 0 0.4rem #fff;
+    }
+
+    .petal {
+      position: absolute;
+      z-index: 1;
+      top: -1rem;
+      left: var(--left);
+      width: 0.55rem;
+      height: 0.9rem;
+      border-radius: 90% 15% 80% 20%;
+      background: linear-gradient(145deg, #ffe0ee, #e78ab5);
+      opacity: 0;
+      animation: petal-fall var(--duration) linear var(--delay) infinite;
+      pointer-events: none;
+    }
+
+    .petal-1 {
+      --left: 22%;
+      --duration: 9s;
+      --delay: -2s;
+    }
+
+    .petal-2 {
+      --left: 47%;
+      --duration: 11s;
+      --delay: -7s;
+      width: 0.4rem;
+    }
+
+    .petal-3 {
+      --left: 79%;
+      --duration: 10s;
+      --delay: -4s;
+    }
+
+    .stage.is-paused *,
+    .stage.is-paused *::before,
+    .stage.is-paused *::after {
+      animation-play-state: paused !important;
+    }
+
+    .live-label {
+      position: absolute;
+      z-index: 2;
+      top: 1rem;
+      left: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid #ffffff20;
+      border-radius: 999px;
+      background: #101522cc;
+      color: #f5f2f6;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    .live-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: #8de0b0;
+      box-shadow: 0 0 0.65rem #8de0b0;
+      animation: pulse 1.8s ease-in-out infinite;
     }
 
     .copy {
@@ -73,27 +201,66 @@
       line-height: 1.7;
     }
 
-    nav {
+    .motion-note {
+      margin-top: 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 0.8rem;
       margin-top: 2rem;
     }
 
-    nav a {
+    .controls a,
+    .controls button {
       display: inline-block;
       padding: 0.8rem 1rem;
       border: 1px solid #e7a9c5;
       border-radius: 999px;
       color: #f8d9e8;
+      background: transparent;
+      font: inherit;
       font-weight: 600;
       text-decoration: none;
+      cursor: pointer;
     }
 
-    nav a:hover,
-    nav a:focus-visible {
+    .controls a:hover,
+    .controls a:focus-visible,
+    .controls button:hover,
+    .controls button:focus-visible {
       background: #e7a9c5;
       color: #101522;
+    }
+
+    @keyframes bouquet-breathe {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-0.45rem) scale(1.012); }
+    }
+
+    @keyframes butterfly-flight {
+      0%, 100% { transform: translate(0, 0) rotate(-7deg); }
+      25% { transform: translate(1.1rem, -1.2rem) rotate(8deg); }
+      55% { transform: translate(2rem, 0.6rem) rotate(-4deg); }
+      78% { transform: translate(0.7rem, 1.4rem) rotate(10deg); }
+    }
+
+    @keyframes wingbeat {
+      from { transform: rotateY(0deg) scaleX(1); }
+      to { transform: rotateY(68deg) scaleX(0.55); }
+    }
+
+    @keyframes petal-fall {
+      0% { opacity: 0; transform: translate3d(0, -2rem, 0) rotate(0); }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.7; }
+      100% { opacity: 0; transform: translate3d(3rem, 78vh, 0) rotate(300deg); }
+    }
+
+    @keyframes pulse {
+      50% { opacity: 0.45; }
     }
 
     @media (max-width: 700px) {
@@ -106,24 +273,74 @@
         gap: 1rem;
       }
 
+      .stage {
+        min-height: 52vh;
+      }
+
       .artwork {
         max-height: 52vh;
+      }
+
+      .copy {
+        margin-inline: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
 <body>
   <main>
-    <img class="artwork" src="lily_bouquet.png" alt="A colorful digital bouquet of lilies and roses">
+    <div class="stage" id="stage">
+      <img class="artwork" src="lily_bouquet.png" alt="A colorful digital bouquet of lilies and roses">
+      <div class="butterfly" aria-hidden="true">
+        <span class="wing"></span>
+        <span class="wing"></span>
+        <span class="butterfly-body"></span>
+      </div>
+      <span class="petal petal-1" aria-hidden="true"></span>
+      <span class="petal petal-2" aria-hidden="true"></span>
+      <span class="petal petal-3" aria-hidden="true"></span>
+      <span class="live-label"><span class="live-dot" aria-hidden="true"></span>Live animation</span>
+    </div>
     <section class="copy" aria-labelledby="page-title">
       <span class="eyebrow">A little garden in code</span>
       <h1 id="page-title">Lily Bouquet</h1>
-      <p>A digital bouquet brought to life with Python, NumPy, and Pygame. Explore the source or browse the project files.</p>
-      <nav aria-label="Project links">
+      <p>A digital bouquet brought to life with Python, NumPy, and Pygame. Watch the petals drift and a butterfly flutter through this animated browser preview.</p>
+      <p class="motion-note">GitHub Pages serves this browser animation; the full Pygame renderer runs as a desktop app.</p>
+      <nav class="controls" aria-label="Project controls and links">
+        <button id="motion-toggle" type="button" aria-pressed="false">Pause animation</button>
         <a href="https://github.com/abrenicashann1-create/lilyflowersforyou">View the project</a>
         <a href="https://github.com/abrenicashann1-create/lilyflowersforyou/blob/main/lily_bouquet.py">Browse the source</a>
       </nav>
     </section>
   </main>
+  <script>
+    const stage = document.querySelector("#stage");
+    const motionToggle = document.querySelector("#motion-toggle");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function setPaused(paused) {
+      stage.classList.toggle("is-paused", paused);
+      motionToggle.setAttribute("aria-pressed", String(paused));
+      motionToggle.textContent = paused ? "Resume animation" : "Pause animation";
+    }
+
+    motionToggle.addEventListener("click", () => {
+      setPaused(!stage.classList.contains("is-paused"));
+    });
+
+    if (prefersReducedMotion) {
+      setPaused(true);
+    }
+  </script>
 </body>
 </html>
